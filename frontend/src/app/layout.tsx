@@ -1,33 +1,46 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Space_Grotesk, Silkscreen, Doto } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
 
-const geistSans = Geist({
+const geistSans = localFont({
+  src: "./fonts/Geist-Variable.woff2",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  weight: "100 900",
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "./fonts/GeistMono-Variable.woff2",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: "100 900",
 });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
+const spaceGrotesk = localFont({
+  src: "./fonts/SpaceGrotesk-Variable.woff2",
   variable: "--font-space-grotesk",
+  weight: "300 700",
 });
 
-const silkscreen = Silkscreen({
-  weight: ["400", "700"],
-  subsets: ["latin"],
+const silkscreen = localFont({
+  src: [
+    {
+      path: "./fonts/Silkscreen-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Silkscreen-Bold.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
   variable: "--font-silkscreen",
 });
 
-const doto = Doto({
-  weight: ["400", "700", "800", "900"],
-  subsets: ["latin"],
+const doto = localFont({
+  src: "./fonts/Doto-Variable.woff2",
   variable: "--font-doto",
+  weight: "100 900",
 });
 
 export const metadata: Metadata = {
