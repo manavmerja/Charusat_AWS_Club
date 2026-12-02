@@ -29,6 +29,8 @@ export type ClubEvent = {
   tagline: string
   /** YYYY-MM-DD */
   date?: string
+  /** Optional custom date display (e.g. for multi-week bootcamps). */
+  dateLabel?: string
   /** Used only when `date` is missing. */
   status?: "upcoming" | "past"
   time?: string
@@ -50,6 +52,72 @@ export type ClubEvent = {
 }
 
 export const EVENTS: ClubEvent[] = [
+  {
+    slug: "aws-saa-exam-bootcamp",
+    title: "AWS Solutions Architect Associate Exam Bootcamp",
+    tagline: "Master core AWS architecture & ace the SAA-C03 exam",
+    date: "2027-01-02",
+    dateLabel: "14 Nov 2026 – 2 Jan 2027 (Every Saturday)",
+    time: "10:30 AM – 11:30 AM IST · Live Q&A: 11:30 AM – 11:45 AM IST",
+    mode: "Online",
+    venue: "Meetup Online",
+    category: "Bootcamp",
+    cover: "/SAA Exam Bootcamp/cover.jpg",
+    coverPosition: "center center",
+    description: [
+      "An ongoing weekly bootcamp covering key concepts and services across the AWS ecosystem to prepare you for the AWS Solutions Architect – Associate (SAA-C03) certification exam.",
+      "Sessions run every Saturday from 10:30 AM – 11:30 AM IST, followed by a live Q&A from 11:30 AM – 11:45 AM IST.",
+    ],
+    highlights: [
+      "AWS Foundations, Account Security & Identity Management",
+      "VPC, Hybrid Networking & Edge Services",
+      "Compute Services, Storage Solutions & Databases",
+      "High Availability, Scalability, Monitoring & Automation",
+      "Containers, Serverless Computing & SAA-C03 Exam Preparation",
+    ],
+    tags: ["SAA-C03", "Solutions Architect", "Bootcamp", "AWS Certification"],
+    speakers: [
+      {
+        name: "Shashank Chinchli",
+        title: "AWS User Group Co-Lead | Former AWS Solutions Architect",
+        image: "/The Golden Stack/WhatsApp Image 2026-09-30 at 12.47.13 PM.jpeg",
+      },
+    ],
+    gallery: ["/SAA Exam Bootcamp/cover.jpg"],
+    registerUrl:
+      "https://www.meetup.com/aws-sbg-at-charotar-university-of-science-and-technology/?eventOrigin=home_groups_you_are_in",
+  },
+  {
+    slug: "agentverse-unleashing-genai-with-aws",
+    title: "AgentVerse: Unleashing GenAI with AWS",
+    tagline: "Deploying AWS services with Generative AI",
+    date: "2026-11-04",
+    time: "10:00 AM IST",
+    mode: "Online",
+    venue: "Google Meet",
+    category: "Hands-on Workshop",
+    cover: "/AgentVerse/cover.jpg",
+    coverPosition: "center 35%",
+    description: [
+      "A hands-on online workshop focused on understanding how to deploy AWS services using Generative AI.",
+      "Participants explored practical GenAI-powered cloud deployment workflows live with the speaker.",
+    ],
+    highlights: [
+      "Understanding how to deploy an AWS service using Generative AI",
+      "Hands-on live workshop walkthrough",
+      "Interactive online session on Google Meet",
+    ],
+    tags: ["GenAI", "AWS", "Hands-on Workshop", "Cloud Deployment"],
+    speakers: [
+      {
+        name: "Shubham Londhe",
+        title: "Cloud Expert",
+        image: "/AgentVerse/Shubham_Londhe_speaker.jpg",
+        linkedin: "https://www.linkedin.com/in/shubhamlondhe1996/",
+      },
+    ],
+    gallery: ["/AgentVerse/cover.jpg"],
+  },
   {
     slug: "first-step-into-aws",
     title: "First Step into AWS",
@@ -222,6 +290,7 @@ export function getEvent(slug: string) {
 }
 
 export function formatEventDate(event: ClubEvent) {
+  if (event.dateLabel) return event.dateLabel
   if (!event.date) return "Date TBA"
   return new Date(`${event.date}T00:00:00`).toLocaleDateString("en-IN", {
     day: "numeric",
